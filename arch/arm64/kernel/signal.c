@@ -25,6 +25,7 @@
 #include <linux/uaccess.h>
 #include <linux/tracehook.h>
 #include <linux/ratelimit.h>
+#include <linux/uprobes.h>
 
 #include <asm/debug-monitors.h>
 #include <asm/elf.h>
@@ -413,6 +414,9 @@ asmlinkage void do_notify_resume(struct pt_regs *regs,
 			schedule();
 		} else {
 			local_irq_enable();
+
+			if (thread_flags & _TIF_UPROBE)
+				uprobe_notify_resume(regs);
 
 			if (thread_flags & _TIF_SIGPENDING)
 				do_signal(regs);
