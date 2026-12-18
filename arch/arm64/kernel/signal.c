@@ -25,6 +25,7 @@
 #include <linux/uaccess.h>
 #include <linux/tracehook.h>
 #include <linux/ratelimit.h>
+#include <linux/uprobes.h>
 
 #include <asm/debug-monitors.h>
 #include <asm/elf.h>
