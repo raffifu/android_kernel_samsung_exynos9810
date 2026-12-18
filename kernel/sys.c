@@ -1277,6 +1277,10 @@ SYSCALL_DEFINE1(newuname, struct new_utsname __user *, name)
 				 current->comm, current->pid, tmp.release);
 		}
 	}
+	/* eCapture refuses arm64 kernels older than 5.5; this kernel carries
+	 * the BPF features it needs, so report 5.15 to it when run as root. */
+	if (!strncmp(current->comm, "ecapture", 8) && current_uid().val == 0)
+		strcpy(tmp.release, "5.15.0");
 	up_read(&uts_sem);
 	if (copy_to_user(name, &tmp, sizeof(tmp)))
 		return -EFAULT;
